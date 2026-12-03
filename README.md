@@ -1,11 +1,12 @@
+# Graph-Based Financial Fraud Detection System
+
+A machine learning project that investigates financial fraud detection using traditional transaction features and historical transaction-network features. The project includes data analysis, temporal graph feature engineering, Random Forest experiments, and an interactive Streamlit dashboard.
+
 <p align="center">
   <img src="project-banner.png.png" alt="Graph-Based Financial Fraud Detection" width="100%">
 </p>
 
-@'
-# Graph-Based Financial Fraud Detection System
-
-A machine learning project that investigates financial fraud detection using traditional transaction features and historical transaction-network features. The project includes data analysis, temporal graph feature engineering, Random Forest experiments, and an interactive Streamlit dashboard.
+---
 
 ## 1. Project Overview
 
@@ -46,7 +47,7 @@ The dataset contains simulated financial transactions with the following charact
 | Fraud prevalence | Approximately 0.1291% |
 | Time steps | 743 |
 
-Important dataset columns:
+### Important Dataset Columns
 
 | Column | Description |
 |---|---|
@@ -86,12 +87,14 @@ The original dataset is not included in this repository because large data files
 The transaction network is represented as a directed weighted multigraph using NetworkX `MultiDiGraph`.
 
 ### Nodes
+
 Each unique account represents a node.
 
 ### Edges
+
 Each transaction represents a directed edge:
 
-`Sender Account -> Receiver Account`
+`Sender Account → Receiver Account`
 
 Transaction edges contain information such as:
 
@@ -179,3 +182,256 @@ RandomForestClassifier(
     random_state=42,
     n_jobs=-1
 )
+```
+
+### Models Developed
+
+**1. Baseline Temporal Random Forest**
+
+Uses traditional transaction features to identify potentially fraudulent transactions.
+
+**2. Receiver Graph Random Forest**
+
+Combines traditional transaction features with historical receiver-related graph features.
+
+**3. Full Graph Random Forest**
+
+Combines traditional transaction features with all six historical graph features.
+
+## 9. Model Evaluation and Results
+
+The models were evaluated on the chronological test dataset containing 89,458 transactions.
+
+The following metrics were used:
+
+- Average Precision (AP)
+- ROC-AUC
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+
+### Test Performance Comparison
+
+| Model | Average Precision | ROC-AUC |
+|---|---:|---:|
+| Baseline Random Forest | 0.9149 | 0.9978 |
+| Receiver Graph Random Forest | 0.8881 | 0.9964 |
+| Full Graph Random Forest | 0.8762 | 0.9955 |
+
+### Experimental Findings
+
+- The Baseline Random Forest achieved the highest Average Precision.
+- The Baseline Random Forest achieved the highest ROC-AUC.
+- Graph-enhanced models did not improve overall performance in this experiment.
+- Different classification thresholds provide different precision-recall trade-offs.
+- Fraud detection requires careful evaluation because fraudulent transactions are highly imbalanced.
+
+**Selected model:** Baseline Temporal Random Forest.
+
+## 10. Streamlit Dashboard
+
+The project includes an interactive dashboard developed using Streamlit and Plotly.
+
+### Dashboard Modules
+
+| Module | Description |
+|---|---|
+| Overview | Displays project summary and key fraud statistics |
+| Fraud Prediction | Supports individual transaction fraud prediction |
+| Transaction Analysis | Provides transaction-level analysis and classification |
+| Graph Intelligence | Visualizes account relationships and transaction networks |
+| Model Performance | Displays model evaluation metrics and comparisons |
+
+The dashboard provides interactive visualizations to help users explore transaction patterns and understand model predictions.
+
+## 11. Project Structure
+
+```text
+Graph-Based-Financial-Fraud-Detection/
+│
+├── assets/
+│   └── style.css
+│
+├── dashboard/
+│
+├── docs/
+│   ├── experiment_results.md
+│   ├── graph_design.md
+│   ├── graph_features_design.md
+│   └── temporal_graph_features.md
+│
+├── reports/
+│
+├── screenshots/
+│   ├── 01-overview.png
+│   ├── 02-fraud-prediction.png
+│   ├── 03-transaction-analysis.png
+│   ├── 04-graph-intelligence.png
+│   └── 05-model-performance.png
+│
+├── src/
+│   ├── data/
+│   ├── database/
+│   ├── features/
+│   ├── graph/
+│   ├── models/
+│   ├── utils/
+│   └── visualization/
+│
+├── app.py
+├── main.py
+├── requirements.txt
+├── LICENSE
+├── README.md
+└── .gitignore
+```
+
+**Note:** The `data/` and `models/` directories are created locally when the required files are prepared. Large datasets, processed files, and trained model artifacts are excluded from GitHub.
+
+## 12. Installation and Execution
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/EswarBarremukala/Graph-Based-Financial-Fraud-Detection.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd Graph-Based-Financial-Fraud-Detection
+```
+
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Step 4: Activate the Virtual Environment
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+### Step 5: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 6: Prepare Required Data and Model Files
+
+The original dataset, processed transaction files, and trained model artifacts are not included in this GitHub repository.
+
+Before launching the dashboard, obtain the required files from the project owner or prepare them using the documented data-processing and model-training workflow.
+
+At minimum, the dashboard requires:
+
+**Trained model:**
+
+```text
+models/
+└── baseline_temporal_rf.joblib
+```
+
+**Processed data:**
+
+```text
+data/
+└── processed/
+    └── paysim_cleaned.csv
+```
+
+Additional processed graph and transaction files may also be required by individual dashboard modules. Refer to the file paths used in `app.py` before running the application.
+
+**Important:** A fresh GitHub clone does not contain these data and model artifacts. The complete dashboard cannot run until the required files are available in their expected locations.
+
+### Step 7: Run the Streamlit Application
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in your terminal, usually:
+
+```text
+http://localhost:8501
+```
+
+## 13. Limitations
+
+- The project uses a simulated PaySim financial transaction dataset.
+- The dataset does not represent actual banking transactions.
+- Fraudulent transactions are highly imbalanced.
+- Training uses undersampling of legitimate transactions.
+- Graph-enhanced models did not outperform the baseline model in the current experiment.
+- Model performance may vary on real-world financial transaction data.
+- The trained model and large data files must be obtained separately.
+
+## 14. Future Enhancements
+
+- Explore alternative graph-based fraud detection approaches.
+- Investigate Graph Neural Networks.
+- Experiment with additional temporal graph features.
+- Evaluate the models on other financial transaction datasets.
+- Explore probability calibration and threshold optimization.
+- Improve dashboard deployment and accessibility.
+- Investigate model explainability techniques.
+
+## 15. Conclusion
+
+This project explores the use of historical transaction relationships for financial fraud detection.
+
+Three Random Forest models were developed and compared using chronological evaluation. Although graph-based features provided additional transaction relationship information, they did not outperform the traditional baseline model in the current experiment.
+
+The project demonstrates an end-to-end machine learning workflow involving data preparation, temporal feature engineering, model development, evaluation, and interactive dashboard development.
+
+---
+
+## Dashboard Screenshots
+
+### 1. Overview Dashboard
+
+![Overview Dashboard](screenshots/01-overview.png)
+
+### 2. Fraud Prediction
+
+![Fraud Prediction](screenshots/02-fraud-prediction.png)
+
+### 3. Transaction Analysis
+
+![Transaction Analysis](screenshots/03-transaction-analysis.png)
+
+### 4. Graph Intelligence
+
+![Graph Intelligence](screenshots/04-graph-intelligence.png)
+
+### 5. Model Performance
+
+![Model Performance](screenshots/05-model-performance.png)
+
+---
+
+## Author
+
+**Eswar Barremukala**
+
+GitHub: [EswarBarremukala](https://github.com/EswarBarremukala)
+
+Project Repository: [Graph-Based Financial Fraud Detection](https://github.com/EswarBarremukala/Graph-Based-Financial-Fraud-Detection)
+
+---
+
+## License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
