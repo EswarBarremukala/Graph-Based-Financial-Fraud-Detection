@@ -1,0 +1,41 @@
+
+GRAPH-BASED FINANCIAL FRAUD DETECTION
+GRAPH ANALYSIS SUMMARY
+========================================
+
+DATASET INFORMATION
+-------------------
+Transactions analyzed: 1000
+Unique accounts: 1597
+Transaction connections: 1000
+
+NETWORK ANALYSIS
+----------------
+Connected components: 597
+Largest component size: 24
+
+ACCOUNT ANALYSIS
+----------------
+Highest incoming transaction account: C1590550415
+Incoming transactions: 23
+
+Highest outgoing transaction account: C1231006815
+Outgoing transactions: 1
+
+TRANSACTION AMOUNT ANALYSIS
+---------------------------
+Total transaction amount: 118199525.32
+Average transaction amount: 118199.53
+
+IMPORTANT OBSERVATIONS
+----------------------
+1. Multiple accounts participate in repeated transactions.
+2. Some accounts receive more transactions than others.
+3. Transaction networks contain disconnected account groups.
+4. Network relationships can support suspicious activity analysis.
+5. High activity does not automatically indicate fraud.
+
+NOTE
+----
+This report uses the first 1000 PaySim transactions.
+It is exploratory graph analysis, not a confirmed fraud report.

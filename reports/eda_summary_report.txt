@@ -1,0 +1,63 @@
+
+GRAPH-BASED FINANCIAL FRAUD DETECTION
+EXPLORATORY DATA ANALYSIS SUMMARY
+============================================
+
+1. DATASET OVERVIEW
+
+Total Transactions: 6,362,620
+Fraudulent Transactions: 8,213
+Legitimate Transactions: 6,354,407
+
+Fraud Percentage: 0.1291%
+Legitimate Percentage: 99.8709%
+
+
+2. FRAUD AMOUNT ANALYSIS
+
+Average Fraud Amount: 1467967.30
+Average Legitimate Amount: 178197.04
+
+
+3. FRAUD BY TRANSACTION TYPE
+
+CASH_OUT: 4,116
+TRANSFER: 4,097
+
+
+4. ACCOUNT-LEVEL ANALYSIS
+
+Unique Fraud Sender Accounts: 8,213
+Unique Fraud Receiver Accounts: 8,169
+
+Maximum Fraud Transactions Per Sender:
+1
+
+Maximum Fraud Transactions Per Receiver:
+2
+
+
+5. FRAUD RELATIONSHIP ANALYSIS
+
+Unique Fraud Sender-Receiver Pairs:
+8,213
+
+Receivers Connected to Multiple Fraud Senders:
+44
+
+
+6. KEY FINDINGS
+
+- Fraud represents a very small proportion of transactions.
+- Fraudulent transaction amounts have a higher average.
+- Fraud is observed in CASH_OUT and TRANSFER types.
+- Every fraudulent transaction has a unique sender.
+- Some receiver accounts are connected to multiple fraudulent senders.
+- Sender-receiver relationships may provide useful graph features.
+
+IMPORTANT:
+These are exploratory findings from a simulated dataset.
+They do not independently establish real-world fraud.
+
+
+END OF REPORT

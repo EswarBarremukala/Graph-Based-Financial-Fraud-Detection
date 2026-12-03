@@ -1,0 +1,133 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0B1120;
+    --panel: #121C2E;
+    --panel-hover: #192840;
+    --border: #24334A;
+    --blue: #38BDF8;
+    --teal: #2DD4BF;
+    --red: #FB7185;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+}
+
+.stApp {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+[data-testid="stSidebar"] {
+    background: #0F192A;
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--text);
+}
+
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1500px;
+}
+
+h1, h2, h3 {
+    color: var(--text) !important;
+    font-weight: 700 !important;
+}
+
+p, label, span {
+    color: inherit;
+}
+
+.metric-card {
+    background: linear-gradient(145deg, #17253A, #111B2D);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 21px;
+    min-height: 125px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.metric-value {
+    color: var(--text);
+    font-size: 29px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.metric-note {
+    color: var(--teal);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.section-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.status-online {
+    background: rgba(45, 212, 191, 0.12);
+    color: var(--teal);
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    border-radius: 30px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+div.stButton > button {
+    background: linear-gradient(90deg, #0284C7, #2563EB);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    padding: 9px 18px;
+    transition: 0.2s ease;
+}
+
+div.stButton > button:hover {
+    border: 1px solid #7DD3FC;
+    color: white;
+    box-shadow: 0 0 16px rgba(56,189,248,0.25);
+}
+
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"] {
+    background: #17253A;
+    color: white;
+    border-color: var(--border);
+    border-radius: 8px;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+hr {
+    border-color: var(--border);
+}
+
+footer {
+    visibility: hidden;
+}
+
+#MainMenu {
+    visibility: hidden;
+}

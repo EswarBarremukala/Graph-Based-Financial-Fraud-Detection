@@ -1,0 +1,24 @@
+{
+    "average_precision": 0.8880841273355997,
+    "roc_auc": 0.996371122891227,
+    "best_f1_threshold": {
+        "threshold": 0.9153947749251442,
+        "precision": 0.9615384615384616,
+        "recall": 0.7234726688102894,
+        "f1": 0.8256880733944955,
+        "true_negatives": 88178,
+        "false_positives": 36,
+        "false_negatives": 344,
+        "true_positives": 900
+    },
+    "high_recall_threshold": {
+        "threshold": 0.578949170124902,
+        "precision": 0.38174139051332034,
+        "recall": 0.9445337620578779,
+        "f1": 0.5437297547431744,
+        "true_negatives": 86311,
+        "false_positives": 1903,
+        "false_negatives": 69,
+        "true_positives": 1175
+    }
+}

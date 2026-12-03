@@ -1,0 +1,13 @@
+feature,importance
+numeric__oldbalanceOrg,0.2674563878362976
+numeric__amount,0.21736694531595727
+categorical__type_TRANSFER,0.10894855972930817
+categorical__type_PAYMENT,0.09227662173101103
+categorical__type_CASH_OUT,0.08046191869230392
+categorical__type_CASH_IN,0.07377262900655565
+numeric__oldbalanceDest,0.04636136686296868
+numeric__step,0.044514841404045366
+numeric__previous_receiver_total_amount,0.035519395798381835
+numeric__previous_receiver_unique_senders,0.01807757122871629
+numeric__previous_receiver_transaction_count,0.01458380351803811
+categorical__type_DEBIT,0.000659958876416158

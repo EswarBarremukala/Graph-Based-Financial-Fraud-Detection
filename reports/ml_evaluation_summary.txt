@@ -1,0 +1,23 @@
+
+IMPORTANT OBSERVATIONS
+
+1. Logistic Regression provides a baseline.
+2. Decision Tree achieves the highest fraud precision
+   and F1-score among the three experiments.
+3. Random Forest achieves the highest recall,
+   ROC-AUC and PR-AUC.
+4. Sender balance features are highly important
+   in the Random Forest model.
+5. Fraud detection requires balancing precision and recall.
+6. These models use sampled training data and a full
+   stratified holdout test set.
+7. Post-transaction balance features may cause temporal
+   data leakage for pre-transaction prediction.
+
+LIMITATIONS
+
+- Results are based on simulated PaySim data.
+- Model performance requires further validation.
+- Threshold optimization is still pending.
+- Feature importance does not establish causation.
+- Graph-based detection has not yet been evaluated.
