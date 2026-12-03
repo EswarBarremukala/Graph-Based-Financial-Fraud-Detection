@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="project-banner.png.png" alt="Graph-Based Financial Fraud Detection" width="100%">
+</p>
+
 @'
 # Graph-Based Financial Fraud Detection System
 
