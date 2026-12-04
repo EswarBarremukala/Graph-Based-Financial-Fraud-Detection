@@ -25,3 +25,6 @@ models/*.joblib
 # System files
 .DS_Store
 Thumbs.db
+
+# Pytest cache
+.pytest_cache/
