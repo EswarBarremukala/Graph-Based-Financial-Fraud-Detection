@@ -45,6 +45,17 @@ with open(report_path, "r", encoding="utf-8") as file:
 
 baseline = report["baseline"]
 best_f1 = baseline["best_f1"]
+test_transactions = (
+    best_f1["true_positives"]
+    + best_f1["false_negatives"]
+    + best_f1["true_negatives"]
+    + best_f1["false_positives"]
+)
+
+actual_fraud_cases = (
+    best_f1["true_positives"]
+    + best_f1["false_negatives"]
+)
 high_recall = baseline["high_recall"]
 
 # ==================================================
@@ -150,18 +161,18 @@ if page == "Overview":
 
     with c1:
         metric_card(
-            "Test Transactions",
-            "89,458",
-            "Chronological test dataset"
-        )
+    "Test Transactions",
+    f"{test_transactions:,}",
+    "Chronological test dataset"
+)
 
     with c2:
         metric_card(
-            "Actual Fraud Cases",
-            "1,244",
-            "Ground-truth test labels",
-            "#FB7185"
-        )
+    "Actual Fraud Cases",
+    f"{actual_fraud_cases:,}",
+    "Ground-truth test labels",
+    "#FB7185"
+)
 
     with c3:
         metric_card(
