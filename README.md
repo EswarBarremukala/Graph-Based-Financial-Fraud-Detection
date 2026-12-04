@@ -254,6 +254,7 @@ Graph-Based-Financial-Fraud-Detection/
 │   └── style.css
 │
 ├── dashboard/
+│   └── __init__.py
 │
 ├── docs/
 │   ├── experiment_results.md
@@ -271,23 +272,23 @@ Graph-Based-Financial-Fraud-Detection/
 │   └── 05-model-performance.png
 │
 ├── src/
-│   ├── data/
-│   ├── database/
-│   ├── features/
 │   ├── graph/
-│   ├── models/
-│   ├── utils/
-│   └── visualization/
+│   └── [Data analysis and machine learning scripts]
+│
+├── tests/
+│   └── test_temporal_graph.py
 │
 ├── app.py
 ├── main.py
 ├── requirements.txt
+├── requirements-dev.txt
+├── project-banner.png.png
 ├── LICENSE
 ├── README.md
 └── .gitignore
 ```
 
-**Note:** The `data/` and `models/` directories are created locally when the required files are prepared. Large datasets, processed files, and trained model artifacts are excluded from GitHub.
+**Note:** Large datasets, processed files, and trained model artifacts are excluded from GitHub through `.gitignore`. The dashboard requires the relevant data and model files to be available locally before execution.
 
 ## 12. Installation and Execution
 
@@ -328,7 +329,12 @@ source venv/bin/activate
 ```bash
 pip install -r requirements.txt
 ```
+### Optional: Install Development Dependencies and Run Tests
 
+Install the development dependencies:
+
+```bash
+pip install -r requirements-dev.txt
 ### Step 6: Prepare Required Data and Model Files
 
 The original dataset, processed transaction files, and trained model artifacts are not included in this GitHub repository.
